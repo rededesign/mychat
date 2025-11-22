@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Firebase Real-Time Chat</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- Terms of Service Modal -->
+<div id="tosModal" style="display:block; position:fixed; top:0; left:0; width:100%; height:100%; background:white; z-index:1000; padding:20px; overflow:auto;">
+  <h2>Terms of Service</h2>
+  <p>Welcome to this chat app. By entering, you agree to the following rules:</p>
+  <ul>
+    <li>All users must be 18 years or older.</li>
+    <li>All chats must be safe, sane, and consensual.</li>
+    <li>No illegal activity is allowed.</li>
+    <li>No threats, harassment, or abusive behavior.</li>
+    <li>No posting of animals or inappropriate content.</li>
+    <li>Respect other users at all times.</li>
+  </ul>
+  <p>Violation of these rules may result in removal from the chat.</p>
+  <button onclick="acceptTOS()">I Agree</button>
+</div>
+
+<!-- Login Screen -->
+<div id="loginScreen">
+  <h2>Enter Chat</h2>
+  <input id="username" placeholder="Enter username" />
+  <input id="avatar" placeholder="Enter avatar emoji (optional)" />
+  <button onclick="enterChat()">Join</button>
+</div>
+
+<!-- Chat Screen -->
+<div id="chatScreen" style="display:none;">
+  <div id="messages"></div>
+  <input id="messageInput" placeholder="Type a message..." />
+  <button onclick="sendMessage()">Send</button>
+</div>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+<script src="script.js"></script>
+
+<script>
+function acceptTOS(){
+  document.getElementById('tosModal').style.display='none';
+  document.getElementById('loginScreen').style.display='block';
+}
+</script>
+
+</body>
+</html>
